@@ -14,15 +14,19 @@ export default function Home({ onCreate, onResume, games = [], showResumeList, o
         <div className="resume-list">
           <h2>Saved games</h2>
           <button className="back-link" onClick={onBack}>Back</button>
-          <ul>
-            {games.map(g => (
-              <li key={g.id}>
-                <button className="resume-item" onClick={() => onSelectResume(g.id)}>
-                  {g.character}: {g.quest}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {(!games || games.length === 0) ? (
+            <div className="empty">You have no saved games.</div>
+          ) : (
+            <ul>
+              {games.map(g => (
+                <li key={g.id}>
+                  <button className="resume-item" onClick={() => onSelectResume(g.id)}>
+                    {g.character}: {g.quest}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </div>

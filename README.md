@@ -68,3 +68,13 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+Environment
+-
+The app expects an API backend host and port. You can set them in a `.env` file at the project root using `REACT_APP_API_HOST` and `REACT_APP_API_PORT`. Defaults are `localhost` and `8001`.
+
+Example `.env`:
+```
+REACT_APP_API_HOST=localhost
+REACT_APP_API_PORT=8001
+```
