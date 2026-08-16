@@ -1,0 +1,36 @@
+:root {
+	--color-base: #0B0601; /* primary */
+	--color-secondary: #804415; /* secondary */
+	--color-font: #FFD8AA; /* font color */
+    --primary-font: "Lora", serif;     /* body */
+    --secondary-font: "Cinzel", serif; 
+}
+
+* {
+    font: var(--primary-font);
+}
+.root { font-family: 'Cinzel', serif; color: var(--color-font); background: var(--color-base); min-height:100vh }
+ul { list-style: none; }
+
+h1 { 
+    font-family: var(--secondary-font);
+    font-size: 3rem;
+}
+h2 {
+    font-family: var(--secondary-font);
+    font-size: 2rem;
+}
+
+input {
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--color-font);
+    color: var(--color-font);
+}
+
+button { border: none; border-bottom: solid 1px var(--color-font); }
+.btn { padding: 10px 14px; background: var(--color-secondary); cursor:pointer }
+.btn.primary { background:var(--color-base); color:var(--color-font); border-color:var(--color-secondary) }
+.back-link { background:transparent; border:none; color:var(--color-font); cursor:pointer; margin-bottom:8px }
+.error { margin-top:12px; color:#ff9999 }
+.empty { margin-top:12px; color:#cccccc }

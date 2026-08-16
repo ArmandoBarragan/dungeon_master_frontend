@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import './components.css';
+import { useNavigate } from 'react-router-dom';
+import './styles/auth.css';
 import { BASE_URL } from '../api';
 import { setCookie } from '../cookies';
 
-export default function Register({ onRegisterSuccess, onBack }) {
+export default function Register({ setUser }) {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -23,7 +25,8 @@ export default function Register({ onRegisterSuccess, onBack }) {
       const data = await res.json();
       if (res.status === 201 && data.access_token) {
         setCookie('token', data.access_token, 7);
-        onRegisterSuccess && onRegisterSuccess();
+        setUser({ loggedIn: true });
+        navigate('/');
       } else if (!res.ok) {
         throw new Error(data.detail || 'Registration failed');
       } else {
@@ -48,7 +51,7 @@ export default function Register({ onRegisterSuccess, onBack }) {
         <input type="password" value={password} onChange={e => setPassword(e.target.value)} />
         <div className="auth-actions">
           <button className="btn primary" type="submit" disabled={loading}>{loading ? 'Creating…' : 'Create account'}</button>
-          <button type="button" className="btn" onClick={onBack}>Back</button>
+          <button type="button" className="btn" onClick={() => navigate('/')}>Back</button>
         </div>
       </form>
       {error && <div className="error">{error}</div>}

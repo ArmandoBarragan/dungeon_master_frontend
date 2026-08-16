@@ -1,123 +1,52 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import './App.css';
+import Header from './components/Header';
 import Home from './components/Home';
+import CreateWorldForm from './components/CreateWorldForm';
+import ResumeWorldList from './components/ResumeWorldList';
 import Game from './components/Game';
 import Login from './components/Login';
 import Register from './components/Register';
-import { BASE_URL } from './api';
 import { getCookie } from './cookies';
 
+function AppContent({ user, setUser }) {
+  const location = useLocation();
+  const isGameRoute = location.pathname.startsWith('/game/');
+
+  return (
+    <div className="App root">
+      {!isGameRoute && <Header user={user} setUser={setUser} />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login setUser={setUser} />} />
+        <Route path="/register" element={<Register setUser={setUser} />} />
+        <Route path="/create" element={user ? <CreateWorldForm /> : <Navigate to="/login" />} />
+        <Route path="/resume" element={user ? <ResumeWorldList /> : <Navigate to="/login" />} />
+        <Route path="/game/:gameId/:questId" element={user ? <Game /> : <Navigate to="/login" />} />
+      </Routes>
+    </div>
+  );
+}
+
 function App() {
-  const [screen, setScreen] = useState('home');
-  const [currentGame, setCurrentGame] = useState(null);
-  const [games, setGames] = useState([]);
-  const [loadingGames, setLoadingGames] = useState(false);
-  const [gamesError, setGamesError] = useState(null);
   const [user, setUser] = useState(null);
-
-  async function handleShowResume() {
-    setLoadingGames(true);
-    setGamesError(null);
-    try {
-      const token = getCookie('token');
-      const res = await fetch(`${BASE_URL}/game/`, {
-        method: 'GET',
-        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
-      });
-
-      if (!res.ok) {
-        throw new Error(`Server returned ${res.status}`);
-      }
-
-      const data = await res.json();
-      // Expecting array of games; fallback if unexpected
-      if (Array.isArray(data) && data.length) {
-        setGames(data);
-      } else if (Array.isArray(data)) {
-        setGames(data);
-      } else if (data && data.results && Array.isArray(data.results)) {
-        setGames(data.results);
-      }
-    } catch (err) {
-      console.warn('Failed to fetch games:', err);
-      setGamesError(err.message || 'Failed to fetch games');
-      setGames([]);
-    } finally {
-      setLoadingGames(false);
-      setScreen('resume');
-    }
-  }
-
-  function handleLoginSuccess() {
-    // simple marker — could fetch user profile here
-    setUser({ loggedIn: true });
-    setScreen('home');
-  }
-
-  function handleRegisterSuccess() {
-    setUser({ loggedIn: true });
-    setScreen('home');
-  }
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const token = getCookie('token');
     if (token) setUser({ loggedIn: true });
+    setLoading(false);
   }, []);
 
-  function handleCreate() {
-    // create stub game
-    const g = { id: Date.now(), character: 'New Hero', quest: 'New Quest' };
-    setCurrentGame(g);
-    setScreen('game');
-  }
-
-  function handleResume(selectedId) {
-    const list = games.length ? games : [];
-    const g = list.find(s => s.id === selectedId) || list[0];
-    setCurrentGame(g);
-    setScreen('game');
+  if (loading) {
+    return <div className="App root"><div style={{ padding: '24px' }}>Loading...</div></div>;
   }
 
   return (
-    <div className="App root">
-      {!user && (
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: 12 }}>
-          <button className="btn" onClick={() => setScreen('login')}>Sign in</button>
-          <button className="btn" onClick={() => setScreen('register')}>Register</button>
-        </div>
-      )}
-      {screen === 'home' && (
-        <Home
-          onCreate={handleCreate}
-          onResume={handleShowResume}
-          onSelectResume={handleResume}
-          games={[]}
-        />
-      )}
-
-      {screen === 'resume' && (
-        <Home
-          onCreate={handleCreate}
-          onResume={handleShowResume}
-          onSelectResume={handleResume}
-          games={games.length ? games : []}
-          showResumeList
-          onBack={() => setScreen('home')}
-        />
-      )}
-
-      {screen === 'login' && (
-        <Login onLoginSuccess={handleLoginSuccess} onBack={() => setScreen('home')} />
-      )}
-
-      {screen === 'register' && (
-        <Register onRegisterSuccess={handleRegisterSuccess} onBack={() => setScreen('home')} />
-      )}
-
-      {screen === 'game' && currentGame && (
-        <Game game={currentGame} onBack={() => setScreen('home')} />
-      )}
-    </div>
+    <Router>
+      <AppContent user={user} setUser={setUser} />
+    </Router>
   );
 }
 

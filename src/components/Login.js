@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import './components.css';
+import { useNavigate } from 'react-router-dom';
+import './styles/auth.css';
 import { BASE_URL } from '../api';
 import { setCookie } from '../cookies';
 
-export default function Login({ onLoginSuccess, onBack }) {
+export default function Login({ setUser }) {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -23,7 +25,8 @@ export default function Login({ onLoginSuccess, onBack }) {
       if (!res.ok) throw new Error(data.detail || 'Login failed');
       if (data.access_token) {
         setCookie('token', data.access_token, 7);
-        onLoginSuccess && onLoginSuccess();
+        setUser({ loggedIn: true });
+        navigate('/');
       } else {
         throw new Error('Missing token in response');
       }
@@ -44,7 +47,7 @@ export default function Login({ onLoginSuccess, onBack }) {
         <input type="password" value={password} onChange={e => setPassword(e.target.value)} />
         <div className="auth-actions">
           <button className="btn primary" type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
-          <button type="button" className="btn" onClick={onBack}>Back</button>
+          <button type="button" className="btn" onClick={() => navigate('/')}>Back</button>
         </div>
       </form>
       {error && <div className="error">{error}</div>}
