@@ -7,7 +7,7 @@
 
 .character-card { display:flex; flex-direction:column; align-items:center; gap:12px; flex:0 0 auto; }
 .character-image { width:140px; height:140px; border-radius:8px; background:linear-gradient(135deg,var(--color-base),var(--color-secondary)); color:var(--color-font); display:flex; align-items:center; justify-content:center; font-size:48px }
-.stats-panel { background:var(--color-base); border:1px solid rgba(255,255,255,0.12); padding:12px; border-radius:6px; color:var(--color-font); max-height:300px; overflow-y:auto; }
+.stats-panel { background:var(--color-base); border:1px solid rgba(255,255,255,0.12); padding:12px; border-radius:6px; color:var(--color-font); max-height:600px; overflow-y:auto; }
 .character-info { display:flex; flex-direction:column; gap:4px; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.12) }
 .info-line { font-size:0.9em; color:var(--color-font) }
 .stats-panel ul { list-style:none; padding:0; margin:8px 0 }
@@ -16,9 +16,15 @@
 
 .combat-box { background:var(--color-base); border:1px solid rgba(255,255,255,0.12); padding:12px; flex:1 1 auto; min-height:0; overflow:auto; color:var(--color-font) }
 .narration-box { background:rgba(255,215,0,0.08); border:2px solid rgba(255,215,0,0.3); padding:12px; margin-bottom:12px; border-radius:6px; color:var(--color-font) }
+.narration-box-animated { animation: narration-replace 0.45s ease-out }
+@keyframes narration-replace { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:translateY(0) } }
 .narration-content { font-style:italic; line-height:1.5; color:var(--color-font) }
 .dialogue-history { display:flex; flex-direction:column; gap:8px }
 .dialogue-line { padding:8px; background:rgba(255,255,255,0.08); border-radius:6px; border:1px solid rgba(255,255,255,0.06); color:var(--color-font) }
+.dialogue-line-new { opacity:0; animation: dialogue-line-in 0.35s ease-out forwards; animation-delay:var(--dialogue-delay, 0s) }
+@keyframes dialogue-line-in { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:translateY(0) } }
+@media (prefers-reduced-motion: reduce) { .dialogue-line-new { animation:none; opacity:1 } }
+@media (prefers-reduced-motion: reduce) { .narration-box-animated { animation:none } }
 .enemy-list { display: flex; flex-direction: column; gap:8px; flex-wrap:wrap }
 .enemy-btn { padding:8px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.12); background:var(--color-base); color:var(--color-font) }
 
@@ -33,6 +39,9 @@
 .dice-btn { padding:8px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:var(--color-font) }
 .dice-btn.active { background:var(--color-base); color:var(--color-font) }
 .dice-controls label { display:block; margin-bottom:8px }
+.roll-btn-attention { animation: roll-button-pulse 1.2s ease-in-out infinite; }
+@keyframes roll-button-pulse { 0%, 100% { transform:scale(1); box-shadow:0 0 0 rgba(255,215,0,0) } 50% { transform:scale(1.05); box-shadow:0 0 0 6px rgba(255,215,0,0.2) } }
+@media (prefers-reduced-motion: reduce) { .roll-btn-attention { animation:none } }
 
 .throw-result { background:var(--color-base); border:1px solid rgba(255,255,255,0.12); padding:10px; flex:0 0 auto; color:var(--color-font) }
 .throw-history { background:var(--color-base); border:1px solid rgba(255,255,255,0.12); padding:10px; overflow:auto; flex:1 1 0; min-height:0; max-height:none; color:var(--color-font) }

@@ -33,7 +33,7 @@ export default function StatsPanel({ character = null, loading = false }) {
 
   return (
     <div className="stats-panel">
-      <h3>Stats</h3>
+      <h3>Character</h3>
       <div className="character-info">
         {characterInfo.map(({ label, value }) => (
           value && (
@@ -43,6 +43,7 @@ export default function StatsPanel({ character = null, loading = false }) {
           )
         ))}
       </div>
+      <h3>Stats</h3>
       <ul>
         {Object.entries(stats).map(([k, v]) => (
           <li key={k}><strong>{k}:</strong> {v}</li>
